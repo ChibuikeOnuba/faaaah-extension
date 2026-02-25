@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 320px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #1a1a2e;
+      color: #eee;
+      overflow: hidden;
+    }
+    .header {
+      background: linear-gradient(135deg, #e94560, #c23152);
+      padding: 20px;
+      text-align: center;
+    }
+    .header h1 { font-size: 28px; font-weight: 900; letter-spacing: 4px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); margin-bottom: 4px; }
+    .header p { font-size: 11px; opacity: 0.85; font-style: italic; }
+    .content { padding: 16px; }
+    .toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .toggle-row label { font-size: 14px; font-weight: 500; }
+    .switch { position: relative; width: 48px; height: 26px; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background: #333; border-radius: 26px; transition: 0.3s; }
+    .slider:before { content: ""; position: absolute; height: 20px; width: 20px; left: 3px; bottom: 3px; background: white; border-radius: 50%; transition: 0.3s; }
+    input:checked + .slider { background: #e94560; }
+    input:checked + .slider:before { transform: translateX(22px); }
+    .volume-section { padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .volume-section label { font-size: 14px; font-weight: 500; display: block; margin-bottom: 8px; }
+    .volume-row { display: flex; align-items: center; gap: 10px; }
+    .volume-row input[type="range"] { flex: 1; accent-color: #e94560; height: 6px; }
+    .volume-value { font-size: 13px; color: #e94560; font-weight: 600; min-width: 36px; text-align: right; }
+    .test-buttons { display: flex; gap: 8px; margin-top: 16px; }
+    .test-btn { flex: 1; padding: 12px 8px; color: white; border: none; border-radius: 8px; font-size: 13px; font-weight: 700; letter-spacing: 1px; cursor: pointer; transition: all 0.2s; }
+    .test-btn:hover { transform: scale(1.02); }
+    .test-btn:active { transform: scale(0.98); }
+    .test-btn.playing { animation: pulse 0.5s ease-in-out 3; }
+    .test-rejection { background: linear-gradient(135deg, #e94560, #c23152); }
+    .test-rejection:hover { box-shadow: 0 4px 15px rgba(233, 69, 96, 0.4); }
+    .test-victory { background: linear-gradient(135deg, #00cc66, #009944); }
+    .test-victory:hover { box-shadow: 0 4px 15px rgba(0, 204, 102, 0.4); }
+    @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+    .stats-row { display: flex; gap: 8px; margin-top: 14px; }
+    .stats-card { flex: 1; padding: 12px 8px; background: rgba(255,255,255,0.04); border-radius: 8px; text-align: center; position: relative; }
+    .stats-number { font-size: 28px; font-weight: 900; }
+    .stats-number.rejection { color: #e94560; }
+    .stats-number.acceptance { color: #00cc66; }
+    .stats-label { font-size: 10px; opacity: 0.6; margin-top: 2px; }
+    .stats-icon { font-size: 18px; margin-bottom: 4px; }
+    .reset-btn { display: block; width: 100%; margin-top: 10px; padding: 6px; background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.4); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; font-size: 11px; cursor: pointer; transition: all 0.2s; }
+    .reset-btn:hover { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.7); }
+    .footer { padding: 10px; text-align: center; font-size: 10px; opacity: 0.4; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>FAAAAH</h1>
+    <p>Because rejection deserves a soundtrack</p>
+  </div>
+  <div class="content">
+    <div class="toggle-row">
+      <label>Enabled</label>
+      <label class="switch">
+        <input type="checkbox" id="enabled" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+    <div class="volume-section">
+      <label>Volume</label>
+      <div class="volume-row">
+        <input type="range" id="volume" min="0" max="100" value="80">
+        <span class="volume-value" id="volumeDisplay">80%</span>
+      </div>
+    </div>
+    <div class="test-buttons">
+      <button class="test-btn test-rejection" id="testRejectBtn">TEST FAAAAH</button>
+      <button class="test-btn test-victory" id="testVictoryBtn">TEST VICTORY</button>
+    </div>
+    <div class="stats-row">
+      <div class="stats-card">
+        <div class="stats-icon">&#x1F4A2;</div>
+        <div class="stats-number rejection" id="rejectionCount">0</div>
+        <div class="stats-label">rejections survived</div>
+      </div>
+      <div class="stats-card">
+        <div class="stats-icon">&#x1F389;</div>
+        <div class="stats-number acceptance" id="acceptanceCount">0</div>
+        <div class="stats-label">victories earned</div>
+      </div>
+    </div>
+    <button class="reset-btn" id="resetBtn">Reset counters</button>
+  </div>
+  <div class="footer">v1.2.0 &middot; Stay strong out there</div>
+  <script src="popup.js"></script>
+</body>
+</html>
