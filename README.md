@@ -186,8 +186,6 @@ MIT
 
 ---
 
-##
-
-Built by Claude Cowork. Engineered By [Frames](https://chibuikeonuba.github.io/)
+### Built by Claude Cowork. Engineered By [Frames](https://chibuikeonuba.github.io/)
 
 *Stay strong out there. Every FAAAAH is one step closer to the right opportunity.*
